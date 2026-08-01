@@ -1,0 +1,1397 @@
+/* ==========================================================================
+   MAIN STYLESHEET
+   Biko Tech & Business Solutions - Salesbook Presentation
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. RESET & BASE
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-height);
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #121212;
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Accessiblity Focus States */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   2. TYPOGRAPHY CLASSES
+   -------------------------------------------------------------------------- */
+.font-archivo {
+  font-family: var(--font-heading);
+}
+
+.font-manrope {
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.section-tag {
+  font-family: var(--font-body);
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  padding: 4px 12px;
+  display: inline-block;
+  margin-bottom: var(--space-md);
+  border-radius: var(--radius-xs);
+}
+
+.section-tag--light {
+  color: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   3. HEADER & NAVBAR
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  background-color: rgba(18, 18, 18, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border-subtle);
+  z-index: 1000;
+  transition: box-shadow var(--transition-normal), background-color var(--transition-normal);
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-navbar);
+  background-color: rgba(18, 18, 18, 0.98);
+}
+
+.navbar-container {
+  max-width: 1360px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.navbar-logo {
+  height: 38px;
+  width: auto;
+}
+
+.navbar-divider {
+  width: 1px;
+  height: 24px;
+  background-color: rgba(113, 107, 100, 0.4);
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  list-style: none;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.75rem; /* 12px */
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  padding: 8px 12px;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-xs);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-link:hover {
+  color: var(--color-background);
+}
+
+.nav-link.active {
+  color: var(--color-accent);
+  font-weight: 700;
+  background-color: rgba(138, 103, 75, 0.1);
+}
+
+/* Mobile Hamburger Toggle */
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  gap: 5px;
+  background: none;
+  border: none;
+  z-index: 1001;
+}
+
+.mobile-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-background);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.mobile-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile Drawer Menu */
+.mobile-menu-drawer {
+  display: none;
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  background-color: rgba(24, 24, 24, 0.98);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding: var(--space-lg);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.mobile-menu-drawer .navbar-nav {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-xs);
+}
+
+.mobile-menu-drawer .nav-link {
+  font-size: 0.9375rem;
+  padding: 12px var(--space-md);
+}
+
+/* --------------------------------------------------------------------------
+   4. PRESENTATION PAGE SHEETS (SLIDES)
+   -------------------------------------------------------------------------- */
+.presentation-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: calc(var(--navbar-height) + 12px);
+  padding-bottom: 48px;
+}
+
+.page-slide {
+  width: 100%;
+  max-width: 960px;
+  min-height: 1123px; /* Proporción elegante A4/Presentación */
+  background-color: var(--color-background);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.page-slide--dark {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+}
+
+.slide-content {
+  padding: var(--space-3xl) 72px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.slide-footer {
+  padding: 0 72px var(--space-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
+}
+
+.slide-number {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   5. COVER SECTION (PAGE 01)
+   -------------------------------------------------------------------------- */
+.hero-cover {
+  position: relative;
+  background-color: var(--color-primary);
+  color: var(--color-background);
+}
+
+.hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  background-size: 8.333% 100%;
+  background-image: linear-gradient(to right, var(--color-background) 1px, transparent 1px);
+}
+
+.hero-accent-shape-1 {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 280px;
+  height: 180px;
+  background-color: var(--color-accent);
+  opacity: 0.15;
+}
+
+.hero-accent-shape-2 {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 160px;
+  height: 120px;
+  background-color: var(--color-secondary);
+  opacity: 0.08;
+}
+
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.hero-location {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.12em;
+  text-align: right;
+  font-weight: 500;
+}
+
+.hero-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 60px;
+}
+
+.hero-title-main {
+  font-size: 5rem; /* 80px */
+  color: var(--color-background);
+  line-height: 0.95;
+  margin-bottom: var(--space-3xs);
+}
+
+.hero-title-sub {
+  font-size: 5rem;
+  color: var(--color-accent);
+  line-height: 0.95;
+  margin-bottom: var(--space-2xl);
+}
+
+.hero-divider {
+  width: 54px;
+  height: 3px;
+  background-color: var(--color-accent);
+  margin-bottom: var(--space-xl);
+}
+
+.hero-description {
+  font-size: 1.125rem; /* 18px */
+  color: var(--color-secondary);
+  line-height: 1.6;
+  max-width: 440px;
+}
+
+.hero-footer-label {
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.1em;
+}
+
+/* --------------------------------------------------------------------------
+   6. TABLE OF CONTENTS (PAGE 02)
+   -------------------------------------------------------------------------- */
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-lg);
+}
+
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-lg);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-secondary);
+  text-decoration: none;
+  transition: transform var(--transition-fast), padding var(--transition-fast);
+}
+
+.toc-item:hover {
+  transform: translateX(6px);
+}
+
+.toc-number {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  min-width: 48px;
+}
+
+.toc-text {
+  flex: 1;
+}
+
+.toc-title {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  color: var(--color-primary);
+}
+
+.toc-sub {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.toc-dash {
+  width: 24px;
+  height: 1px;
+  background-color: var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   7. ABOUT US / QUIÉNES SOMOS (PAGE 03)
+   -------------------------------------------------------------------------- */
+.about-wrapper {
+  display: flex;
+  height: 100%;
+}
+
+.about-accent-line {
+  width: 6px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.about-content {
+  flex: 1;
+  padding: var(--space-3xl) 56px var(--space-3xl) 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-main-title {
+  font-size: 2.5rem;
+  color: var(--color-primary);
+  line-height: 1.1;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.about-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.about-column-text {
+  font-size: 0.875rem;
+  color: var(--color-primary);
+  line-height: 1.7;
+}
+
+.about-hairline {
+  height: 1px;
+  background-color: var(--color-secondary);
+  opacity: 0.6;
+  margin: var(--space-md) 0;
+}
+
+.about-mv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.about-mv-title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  margin-bottom: var(--space-xs);
+}
+
+.about-stats-row {
+  display: flex;
+  border-top: 1px solid var(--color-secondary);
+  padding-top: var(--space-xl);
+  margin-top: auto;
+}
+
+.stat-box {
+  flex: 1;
+  padding-right: var(--space-lg);
+  border-right: 1px solid var(--color-secondary);
+}
+
+.stat-box:last-child {
+  border-right: none;
+  padding-right: 0;
+  padding-left: var(--space-lg);
+}
+
+.stat-box:nth-child(2) {
+  padding-left: var(--space-lg);
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   8. PHILOSOPHY / FILOSOFÍA (PAGE 04)
+   -------------------------------------------------------------------------- */
+.philosophy-subtitle {
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: var(--space-2xl);
+  margin-bottom: var(--space-sm);
+}
+
+.philosophy-title {
+  font-size: 2.75rem;
+  color: var(--color-text-light);
+  line-height: 1.08;
+  margin-bottom: var(--space-3xl);
+}
+
+.philosophy-title-highlight {
+  color: var(--color-accent);
+}
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-3xl);
+}
+
+.philosophy-card {
+  background-color: var(--color-surface-dark);
+  padding: var(--space-xl) var(--space-lg);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border-dark);
+}
+
+.philosophy-card-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.14em;
+  margin-bottom: var(--space-md);
+}
+
+.philosophy-card-title {
+  font-size: 1rem;
+  color: var(--color-text-light);
+  margin-bottom: var(--space-sm);
+}
+
+.philosophy-card-text {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.quote-block {
+  border-left: 3px solid var(--color-accent);
+  padding-left: var(--space-xl);
+  margin-top: var(--space-2xl);
+}
+
+.quote-text {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--color-text-light);
+  line-height: 1.45;
+  max-width: 580px;
+}
+
+.quote-author {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  margin-top: var(--space-sm);
+  letter-spacing: 0.06em;
+}
+
+/* --------------------------------------------------------------------------
+   9. PROCESS / CÓMO TRABAJAMOS (PAGE 05)
+   -------------------------------------------------------------------------- */
+.process-timeline {
+  position: relative;
+  margin-top: var(--space-xl);
+}
+
+.process-line {
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--color-secondary);
+}
+
+.process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.process-step {
+  display: flex;
+  gap: var(--space-xl);
+  align-items: flex-start;
+  position: relative;
+}
+
+.process-badge {
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.process-step:first-child .process-badge {
+  background-color: var(--color-accent);
+}
+
+.process-step-content {
+  flex: 1;
+  padding-top: 4px;
+}
+
+.process-step-title {
+  font-size: 1.125rem;
+  color: var(--color-primary);
+  margin-bottom: var(--space-3xs);
+}
+
+.process-step-desc {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  max-width: 520px;
+}
+
+.process-callout {
+  margin-top: var(--space-3xl);
+  padding: var(--space-xl);
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  border-radius: var(--radius-xs);
+}
+
+.process-callout-line {
+  width: 4px;
+  height: 48px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.process-callout-text {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------------------------------
+   10. SERVICE BANNER COVER (PAGES 06, 08, 10, 12)
+   -------------------------------------------------------------------------- */
+.service-cover-number {
+  font-family: var(--font-body);
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--color-surface-dark);
+  line-height: 1;
+  margin-bottom: var(--space-md);
+}
+
+.service-cover-category {
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+.service-cover-title {
+  font-size: 3rem;
+  color: var(--color-text-light);
+  line-height: 1.05;
+  margin-bottom: var(--space-xl);
+}
+
+.service-cover-divider {
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-accent);
+  margin-bottom: var(--space-lg);
+}
+
+.service-cover-tagline {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+/* --------------------------------------------------------------------------
+   11. SERVICES GRID & CARDS (PAGES 07, 09, 11, 13)
+   -------------------------------------------------------------------------- */
+.services-header {
+  margin-bottom: var(--space-xl);
+}
+
+.services-title {
+  font-size: 2rem;
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-2xs);
+}
+
+.services-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.service-card {
+  background-color: var(--color-surface-light);
+  padding: var(--space-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.service-card--dark {
+  background-color: var(--color-surface-dark);
+  border-color: var(--color-border-dark);
+  color: var(--color-text-light);
+}
+
+.service-card-title {
+  font-size: 1.125rem;
+  margin-bottom: var(--space-md);
+}
+
+.service-card-section {
+  margin-bottom: var(--space-md);
+}
+
+.service-card-label {
+  font-family: var(--font-body);
+  font-size: 0.625rem; /* 10px */
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.service-card-text {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.service-card-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.service-card-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.service-card-bullet {
+  width: 4px;
+  height: 4px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.service-card-price-box {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-md);
+  margin-top: auto;
+}
+
+.service-card--dark .service-card-price-box {
+  border-top-color: var(--color-border-dark);
+}
+
+.service-card-price-label {
+  font-size: 0.625rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.service-card-price-value {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   12. PACKAGES / SOLUCIONES INTEGRALES (PAGE 14)
+   -------------------------------------------------------------------------- */
+.packages-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xs);
+}
+
+.launch-price-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background-color: var(--color-primary);
+  padding: 6px 14px;
+  border-radius: var(--radius-xs);
+}
+
+.launch-price-title {
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.launch-price-sub {
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  color: var(--color-text-secondary);
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+  margin-top: var(--space-xl);
+}
+
+.package-card {
+  background-color: var(--color-surface-light);
+  border: 1px solid var(--color-border);
+  padding: var(--space-xl) var(--space-md);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xs);
+}
+
+.package-card--popular {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  border: 2px solid var(--color-accent);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -1px;
+  right: 16px;
+  background-color: var(--color-accent);
+  color: var(--color-background);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+}
+
+.package-tagline {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  margin-bottom: var(--space-xs);
+}
+
+.package-name {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-xs);
+}
+
+.package-desc {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--space-md);
+}
+
+.package-price-value {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.package-price-period {
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+  margin-bottom: var(--space-md);
+}
+
+.package-divider {
+  height: 1px;
+  background-color: var(--color-border);
+  margin: var(--space-sm) 0;
+}
+
+.package-card--popular .package-divider {
+  background-color: var(--color-border-dark);
+}
+
+.package-section-title {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.packages-footer-note {
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border-left: 3px solid var(--color-border);
+  background-color: var(--color-surface-light);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   13. USE CASES / CASOS DE USO (PAGE 15)
+   -------------------------------------------------------------------------- */
+.use-cases-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--space-xl);
+}
+
+.use-case-row {
+  background-color: var(--color-surface-light);
+  padding: var(--space-xl);
+  display: grid;
+  grid-template-columns: 140px 1fr 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.use-case-row--dark {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+}
+
+.use-case-sector {
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  margin-top: 4px;
+}
+
+.use-case-icon {
+  font-size: 1.25rem;
+  color: var(--color-accent);
+  margin-bottom: 4px;
+}
+
+.use-case-col-title {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.use-case-col-text {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.use-case-row--dark .use-case-col-text {
+  color: var(--color-secondary);
+}
+
+.use-case-result-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   14. BENEFITS / BENEFICIOS (PAGE 16)
+   -------------------------------------------------------------------------- */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: var(--space-xl);
+}
+
+.benefit-card {
+  background-color: var(--color-surface-dark);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.benefit-card:nth-child(even) {
+  background-color: var(--color-surface-dark-alt);
+}
+
+.benefit-icon {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.benefit-metric {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.benefit-sub {
+  font-size: 0.625rem;
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  margin-bottom: var(--space-md);
+}
+
+.benefit-title {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+  margin-bottom: var(--space-xs);
+}
+
+.benefit-desc {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   15. DIFFERENTIAL / ¿POR QUÉ BIKO? (PAGE 17)
+   -------------------------------------------------------------------------- */
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-xl);
+  border: 1px solid var(--color-border);
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 14px var(--space-lg);
+  text-align: center;
+  font-size: 0.75rem;
+  border: 1px solid var(--color-border);
+}
+
+.comparison-table th {
+  background-color: var(--color-primary);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+}
+
+.comparison-table th:nth-child(2) {
+  color: var(--color-accent);
+}
+
+.comparison-table td:first-child {
+  text-align: left;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.comparison-table tr:nth-child(even) {
+  background-color: var(--color-surface-light);
+}
+
+.check-icon {
+  width: 20px;
+  height: 20px;
+  background-color: var(--color-accent);
+  color: var(--color-background);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.dash-icon {
+  width: 20px;
+  height: 1px;
+  background-color: var(--color-border);
+  display: inline-block;
+  margin: 10px auto;
+}
+
+.why-callout {
+  margin-top: var(--space-xl);
+  padding: var(--space-xl);
+  background-color: var(--color-accent);
+  color: var(--color-background);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  border-radius: var(--radius-xs);
+}
+
+.why-callout-title {
+  font-size: 1.125rem;
+  margin-bottom: 4px;
+}
+
+.why-callout-text {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   16. CTA & CONTACT SECTION (PAGE 18)
+   -------------------------------------------------------------------------- */
+.cta-wrapper {
+  position: relative;
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cta-center {
+  text-align: center;
+  padding: var(--space-2xl) 0;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.cta-main-title {
+  font-size: 3rem;
+  color: var(--color-text-light);
+  line-height: 1.05;
+  margin-bottom: var(--space-lg);
+}
+
+.cta-description {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  margin-bottom: var(--space-2xl);
+}
+
+.btn-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-accent);
+  color: var(--color-background);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 18px 48px;
+  border-radius: var(--radius-xs);
+  text-decoration: none;
+  min-height: 48px;
+}
+
+.btn-primary-cta:hover {
+  background-color: #9C7556;
+}
+
+.cta-guarantee {
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
+  margin-top: var(--space-md);
+}
+
+.cta-contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  border-top: 1px solid rgba(113, 107, 100, 0.3);
+  padding-top: var(--space-xl);
+}
+
+.contact-card {
+  text-align: center;
+  text-decoration: none;
+  display: block;
+}
+
+.contact-icon {
+  font-size: 1.125rem;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+}
+
+.contact-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.contact-value {
+  font-size: 0.75rem;
+  color: var(--color-secondary);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   17. RESPONSIVE MEDIA QUERIES
+   -------------------------------------------------------------------------- */
+
+/* Laptop (1280px baseline) */
+@media (max-width: 1280px) {
+  .page-slide {
+    max-width: 900px;
+  }
+}
+
+/* Tablet (768px - 1024px) */
+@media (max-width: 992px) {
+  .page-slide {
+    max-width: 100%;
+    min-height: auto;
+    box-shadow: none;
+  }
+  
+  .slide-content {
+    padding: var(--space-2xl) var(--space-xl);
+  }
+
+  .slide-footer {
+    padding: 0 var(--space-xl) var(--space-xl);
+  }
+
+  .hero-title-main, .hero-title-sub {
+    font-size: 3.5rem;
+  }
+
+  .philosophy-grid, .packages-grid, .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .use-case-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .cta-contacts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile (375px baseline) */
+@media (max-width: 768px) {
+  .navbar-nav {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: flex;
+  }
+
+  .mobile-menu-drawer {
+    display: block;
+  }
+
+  .slide-content {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .slide-footer {
+    padding: 0 var(--space-md) var(--space-md);
+  }
+
+  .hero-title-main, .hero-title-sub {
+    font-size: 2.75rem;
+  }
+
+  .about-columns, .about-mv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-stats-row {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .stat-box {
+    border-right: none;
+    border-bottom: 1px solid var(--color-secondary);
+    padding-bottom: var(--space-md);
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .stat-box:last-child {
+    border-bottom: none;
+  }
+
+  .cta-main-title {
+    font-size: 2.25rem;
+  }
+
+  .cta-contacts-grid {
+    grid-template-columns: 1fr;
+  }
+}

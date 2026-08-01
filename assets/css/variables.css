@@ -1,0 +1,66 @@
+/* ==========================================================================
+   DESIGN SYSTEM - VARIABLES CSS
+   Biko Tech & Business Solutions - Salesbook
+   ========================================================================== */
+
+:root {
+  /* Colors - Extraídos de las especificaciones oficiales */
+  --color-primary: #242323;
+  --color-secondary: #CBBBA5;
+  --color-accent: #8A674B;
+  --color-background: #E9E1D4;
+  --color-surface-light: #F4EFE8;
+  --color-surface-dark: #2E2C2C;
+  --color-surface-dark-alt: #332F2F;
+  --color-text-primary: #242323;
+  --color-text-secondary: #716B64;
+  --color-text-light: #E9E1D4;
+  --color-border: #CBBBA5;
+  --color-border-dark: rgba(255, 255, 255, 0.12);
+  --color-border-subtle: rgba(138, 103, 75, 0.25);
+  
+  /* Status & Tags */
+  --color-success: #3E6B48;
+  --color-white: #FFFFFF;
+
+  /* Tipografía */
+  --font-heading: 'Archivo Black', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing Scale (4/8/12/16/24/32/48/64/96/128px) */
+  --space-3xs: 4px;
+  --space-2xs: 6px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+
+  /* Radios */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.18);
+  --shadow-navbar: 0 4px 20px rgba(0, 0, 0, 0.35);
+
+  /* Transiciones */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout Boundaries & Offsets */
+  --navbar-height: 64px;
+  --container-max-width: 1240px;
+}
